@@ -1,8 +1,9 @@
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const crypto = require('node:crypto');
 app.setName('Discord Bot App');
+Menu.setApplicationMenu(null);
 const DATA_PATH = app.isPackaged ? app.getPath('userData') : __dirname;
 fs.mkdirSync(DATA_PATH, { recursive: true });
 const ENV_PATH = path.join(DATA_PATH, '.env');
