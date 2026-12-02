@@ -2164,6 +2164,96 @@ a:focus-visible {
   }
 }
 
+.download-app-btn {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 11px;
+  margin: 0 4px 12px;
+  padding: 9px 11px;
+  border: 1px solid rgba(139, 124, 246, 0.22);
+  border-radius: 12px;
+  background: linear-gradient(120deg, rgba(139, 124, 246, 0.15), rgba(139, 124, 246, 0.055));
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.download-app-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(139, 124, 246, 0.52);
+  background: linear-gradient(120deg, rgba(139, 124, 246, 0.22), rgba(139, 124, 246, 0.085));
+}
+
+.download-app-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(139, 124, 246, 0.19);
+  color: #c3baff;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.download-app-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.download-app-copy strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.download-app-copy small {
+  color: var(--text-dim);
+  font-size: 10px;
+}
+
+:root[data-theme="light"] .download-app-btn {
+  border-color: rgba(102, 87, 207, 0.2);
+  background: linear-gradient(120deg, rgba(102, 87, 207, 0.1), rgba(102, 87, 207, 0.035));
+}
+
+:root[data-theme="light"] .download-app-btn:hover {
+  border-color: rgba(102, 87, 207, 0.45);
+  background: linear-gradient(120deg, rgba(102, 87, 207, 0.16), rgba(102, 87, 207, 0.06));
+}
+
+:root[data-theme="light"] .download-app-icon {
+  background: rgba(102, 87, 207, 0.13);
+  color: #6657cf;
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    grid-template-areas:
+      "brand status"
+      "server server"
+      "download download"
+      "user user"
+      "nav nav";
+  }
+
+  .download-app-btn {
+    grid-area: download;
+    min-height: 42px;
+    margin: 0 0 6px;
+    padding: 5px 8px;
+  }
+
+  .download-app-icon {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+}
+
 @media (max-width: 760px) {
   .sidebar {
     display: grid;
@@ -2813,5 +2903,19 @@ button {
     content: "↗";
     display: block;
     color: #fff;
+  }
+}
+
+@media (max-width: 760px) {
+  .download-app-btn {
+    min-height: 42px;
+    margin: 0 0 6px;
+    padding: 5px 8px;
+  }
+
+  .download-app-icon {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
   }
 }

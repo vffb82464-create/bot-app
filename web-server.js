@@ -32,6 +32,7 @@ const DISCORD_TOKEN = process.env.DISCORD_TOKEN;
 const BOT_SYNC_SECRET = process.env.BOT_SYNC_SECRET;
 const BOT_SYNC_ONLY = process.env.BOT_SYNC_ONLY === 'true';
 const GIPHY_API_KEY = process.env.GIPHY_API_KEY;
+const APP_DOWNLOAD_RELEASE_API = 'https://api.github.com/repos/vffb82464-create/bot-app-downloads/releases/latest';
 const ALLOWED_GUILD_ID = '1508431497433190420';
 const ALLOWED_GUILD_NAME = 'ZEFYXX COMMUNAUTÉ !';
 const ALLOWED_ROLE_IDS = new Set([
@@ -649,6 +650,37 @@ app.get('/auth/logout', (req, res) => {
     res.clearCookie('panel.sid', { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production' });
     return res.redirect('/login');
   });
+});
+
+app.get('/download', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const releaseResponse = await fetch(APP_DOWNLOAD_RELEASE_API, {
+      headers: {
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+      },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!releaseResponse.ok) {
+      throw new Error(`GitHub a répondu avec le statut ${releaseResponse.status}.`);
+    }
+
+    const release = await releaseResponse.json();
+    const archive = Array.isArray(release.assets)
+      ? release.assets.find((asset) => (
+        /^Discord-Bot-App-macOS-.+-DMGs\.zip$/i.test(asset.name)
+        && typeof asset.browser_download_url === 'string'
+        && new URL(asset.browser_download_url).hostname === 'github.com'
+      ))
+      : null;
+    if (!archive) throw new Error('Aucune archive ZIP macOS n’est publiée.');
+
+    return res.redirect(302, archive.browser_download_url);
+  } catch (error) {
+    console.error('Téléchargement de l’application indisponible :', error.message);
+    return res.status(502).type('text').send('Le téléchargement de l’application est momentanément indisponible.');
+  }
 });
 
 app.get('/', verifyRequiredRole, (req, res) => {

@@ -56,6 +56,8 @@ Dans **Réglages > Accueil automatique**, active la fonctionnalité, choisis le 
 
 Les fichiers Mac sont compilés automatiquement sur GitHub Actions à chaque mise à jour de la branche `main`. Les versions publiées sont disponibles dans les [téléchargements Mac](https://github.com/vffb82464-create/bot-app-downloads/releases/latest) sous forme d'une archive ZIP contenant les DMG Intel (`x64`) et Apple Silicon (`arm64`). Le dépôt du code source reste privé. La compilation peut aussi être lancée manuellement avec **Run workflow** dans **Actions > Build macOS app**.
 
+Depuis le site, le bouton **Télécharger l’app** récupère automatiquement l’archive ZIP de la dernière version macOS publiée.
+
 Pour créer les installateurs manuellement, utilise un Mac avec Node.js 18 ou plus récent. Génère d’abord l’icône macOS à partir de l’image du projet, puis lance la compilation :
 
 ```bash
